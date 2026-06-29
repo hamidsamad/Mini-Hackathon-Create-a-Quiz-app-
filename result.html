@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results — Quiz Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <span class="dot"></span> Quiz Master
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="categories.html">Quizzes</a></li>
+      <li id="nav-auth-area"></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Results -->
+  <main class="result-page">
+    <div class="result-card">
+      <div class="result-label">Result for</div>
+      <h2 id="result-user-name" style="font-size:1.5rem; margin-bottom:0.25rem;">Student</h2>
+      <div class="result-category" id="result-category">HTML Quiz</div>
+
+      <!-- Circular Progress -->
+      <div class="result-circle">
+        <svg viewBox="0 0 180 180">
+          <circle class="bg-ring" cx="90" cy="90" r="80"></circle>
+          <circle class="fg-ring" id="result-fg-ring" cx="90" cy="90" r="80"
+            stroke-dasharray="502" stroke-dashoffset="502"></circle>
+        </svg>
+        <div class="result-percentage" id="result-percentage">0<span>%</span></div>
+      </div>
+
+      <!-- Grade -->
+      <div class="result-grade" id="result-grade">A+</div>
+      <div class="result-label" style="margin-bottom:2rem;">Your Grade</div>
+
+      <!-- Stats Grid -->
+      <div class="result-stats">
+        <div class="stat-box">
+          <div class="stat-value" id="stat-total">10</div>
+          <div class="stat-label">Total Questions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-attempted">10</div>
+          <div class="stat-label">Attempted</div>
+        </div>
+        <div class="stat-box correct-stat">
+          <div class="stat-value" id="stat-correct">8</div>
+          <div class="stat-label">Correct Answers</div>
+        </div>
+        <div class="stat-box wrong-stat">
+          <div class="stat-value" id="stat-wrong">2</div>
+          <div class="stat-label">Wrong Answers</div>
+        </div>
+        <div class="stat-box score-stat">
+          <div class="stat-value" id="stat-score">8</div>
+          <div class="stat-label">Final Score</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-percentage">80%</div>
+          <div class="stat-label">Percentage</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="result-actions">
+      <button class="btn btn-primary" id="retake-btn" onclick="retakeQuiz()">
+        <i class="fas fa-redo"></i> Retake Quiz
+      </button>
+      <a href="categories.html" class="btn btn-secondary">
+        <i class="fas fa-th-large"></i> All Categories
+      </a>
+      <a href="index.html" class="btn btn-ghost">
+        <i class="fas fa-home"></i> Home
+      </a>
+    </div>
+
+    <!-- Grade Reference Table -->
+    <div class="grade-table-card" style="margin-top:2.5rem;">
+      <h3>Grade Criteria</h3>
+      <table class="grade-table">
+        <thead>
+          <tr>
+            <th>Percentage</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>90% — 100%</td><td><span class="grade-badge ap">A+</span></td></tr>
+          <tr><td>80% — 89%</td><td><span class="grade-badge a">A</span></td></tr>
+          <tr><td>70% — 79%</td><td><span class="grade-badge b">B</span></td></tr>
+          <tr><td>60% — 69%</td><td><span class="grade-badge c">C</span></td></tr>
+          <tr><td>50% — 59%</td><td><span class="grade-badge d">D</span></td></tr>
+          <tr><td>Below 50%</td><td><span class="grade-badge f">F</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Quiz Master</p>
+  </footer>
+
+  <script src="./main.js"></script>
+  <script>
+    // Retake the same category
+    function retakeQuiz() {
+      const results = loadResults();
+      if (results) {
+        startQuiz(results.category);
+      } else {
+        window.location.href = "categories.html";
+      }
+    }
+
+    // Display results on load
+    displayResults();
+  </script>
+</body>
+</html>

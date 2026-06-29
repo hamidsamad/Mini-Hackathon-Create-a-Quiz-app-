@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Master — Test Your Web Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <span class="dot"></span> Quiz Master
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="categories.html">Quizzes</a></li>
+      <li id="nav-auth-area">
+        <!-- Populated by JS -->
+      </li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-bolt"></i> Web Development Challenge
+      </div>
+      <h1>Master the Web, One Question at a Time</h1>
+      <p>Challenge yourself with 30+ curated questions across HTML, CSS, and JavaScript. Get instant scores, detailed grades, and track your progress.</p>
+      <div class="hero-actions">
+        <a href="categories.html" class="btn btn-primary btn-lg">
+          <i class="fas fa-play"></i> Start Quiz
+        </a>
+        <a href="categories.html" class="btn btn-secondary btn-lg">
+          Browse Categories
+        </a>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+          <h3>30+ Questions</h3>
+          <p>Three categories with 10 carefully crafted questions each, covering core web technologies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-stopwatch"></i></div>
+          <h3>Timed Challenges</h3>
+          <p>A 10-minute countdown timer adds pressure and simulates real exam conditions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-bar"></i></div>
+          <h3>Instant Results</h3>
+          <p>See your score, percentage, correct and wrong answers immediately after submission.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-award"></i></div>
+          <h3>Grade System</h3>
+          <p>Receive a letter grade from A+ to F based on your performance percentage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Quiz Master</p>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>

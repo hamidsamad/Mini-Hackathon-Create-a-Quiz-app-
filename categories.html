@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Categories — Quiz Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <span class="dot"></span> Quiz Master
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="categories.html" class="active">Quizzes</a></li>
+      <li id="nav-auth-area"></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Categories -->
+  <main class="categories-page">
+    <div class="page-header">
+      <h1>Choose a Category</h1>
+      <p>Select a quiz topic to test your knowledge. Each quiz has 10 multiple-choice questions.</p>
+    </div>
+
+    <div class="categories-grid">
+
+      <!-- HTML Quiz Card -->
+      <div class="category-card cat-html" onclick="startQuiz('html')" role="button" tabindex="0" aria-label="Start HTML Quiz">
+        <div class="category-icon">
+          <i class="fab fa-html5"></i>
+        </div>
+        <h2>HTML Quiz</h2>
+        <p class="desc">Test your knowledge of HTML fundamentals — tags, attributes, document structure, forms, and semantic elements.</p>
+        <div class="category-meta">
+          <span><i class="fas fa-list-ol"></i> 10 Questions</span>
+          <span><i class="fas fa-clock"></i> 10 Minutes</span>
+          <span><i class="fas fa-check-circle"></i> MCQ</span>
+        </div>
+        <button class="btn btn-primary" onclick="event.stopPropagation(); startQuiz('html')">
+          <i class="fas fa-play"></i> Start HTML Quiz
+        </button>
+      </div>
+
+      <!-- CSS Quiz Card -->
+      <div class="category-card cat-css" onclick="startQuiz('css')" role="button" tabindex="0" aria-label="Start CSS Quiz">
+        <div class="category-icon">
+          <i class="fab fa-css3-alt"></i>
+        </div>
+        <h2>CSS Quiz</h2>
+        <p class="desc">Challenge yourself on CSS properties, selectors, box model, positioning, and layout techniques.</p>
+        <div class="category-meta">
+          <span><i class="fas fa-list-ol"></i> 10 Questions</span>
+          <span><i class="fas fa-clock"></i> 10 Minutes</span>
+          <span><i class="fas fa-check-circle"></i> MCQ</span>
+        </div>
+        <button class="btn btn-primary" onclick="event.stopPropagation(); startQuiz('css')">
+          <i class="fas fa-play"></i> Start CSS Quiz
+        </button>
+      </div>
+
+      <!-- JavaScript Quiz Card -->
+      <div class="category-card cat-js" onclick="startQuiz('javascript')" role="button" tabindex="0" aria-label="Start JavaScript Quiz">
+        <div class="category-icon">
+          <i class="fab fa-js"></i>
+        </div>
+        <h2>JavaScript Quiz</h2>
+        <p class="desc">Prove your JavaScript skills — variables, functions, arrays, events, DOM manipulation, and more.</p>
+        <div class="category-meta">
+          <span><i class="fas fa-list-ol"></i> 10 Questions</span>
+          <span><i class="fas fa-clock"></i> 10 Minutes</span>
+          <span><i class="fas fa-check-circle"></i> MCQ</span>
+        </div>
+        <button class="btn btn-primary" onclick="event.stopPropagation(); startQuiz('javascript')">
+          <i class="fas fa-play"></i> Start JS Quiz
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Quiz Master </p>
+  </footer>
+
+  <script src="./main.js"></script>
+  <script>
+    // Keyboard support for cards
+    document.querySelectorAll('.category-card').forEach(card => {
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

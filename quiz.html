@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz — Quiz Master</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation (Minimal) -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <span class="dot"></span> Quiz Master
+    </a>
+    <ul class="nav-links">
+      <li id="nav-auth-area"></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- Quiz Area -->
+  <main class="quiz-page">
+    <!-- Top Bar: Timer + Progress Text -->
+    <div class="quiz-top-bar">
+      <div class="quiz-timer" aria-live="polite">
+        <i class="fas fa-clock"></i>
+        <span id="quiz-timer">10:00</span>
+      </div>
+      <div class="quiz-progress-text" id="quiz-progress-text">Question 1 of 10</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="quiz-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+    </div>
+
+    <!-- Question Card -->
+    <div class="question-card">
+      <div class="question-number" id="question-number">Question 1</div>
+      <p class="question-text" id="question-text">Loading question...</p>
+
+      <div class="options-list" id="options-list" role="radiogroup" aria-label="Answer options">
+        <!-- Options injected by JS -->
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-primary" id="next-btn" disabled onclick="nextQuestion()">
+          Next Question
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="./main.js"></script>
+  <script>
+    // Initialize quiz on page load
+    (function initQuizPage() {
+      const state = getQuizState();
+      const category = localStorage.getItem("quizCategory");
+
+      if (!state || !category || !quizData[category]) {
+        window.location.href = "categories.html";
+        return;
+      }
+
+      // Set page title
+      document.title = categoryNames[category] + " Quiz — Quiz Master";
+
+      // Load first question
+      loadQuestion();
+
+      // Start timer
+      startTimer();
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", function(e) {
+        const key = e.key.toUpperCase();
+        const optionKeys = ["A", "B", "C", "D"];
+        const idx = optionKeys.indexOf(key);
+
+        if (idx !== -1) {
+          const currentState = getQuizState();
+          if (currentState && currentState.answers[currentState.currentQuestion] === null) {
+            selectAnswer(idx);
+          }
+        }
+
+        if ((e.key === "Enter" || e.key === " ") && !document.getElementById("next-btn").disabled) {
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
